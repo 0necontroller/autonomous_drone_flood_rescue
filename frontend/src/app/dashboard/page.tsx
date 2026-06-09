@@ -2,7 +2,14 @@
 
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
-import { Maximize2, Minimize2, Target, Wifi, WifiOff } from 'lucide-react';
+import {
+	Maximize2,
+	Minimize2,
+	Play,
+	Target,
+	Wifi,
+	WifiOff
+} from 'lucide-react';
 import CameraFeed from '@/components/dashboard/CameraFeed';
 import Controls from '@/components/dashboard/Controls';
 import FloatingPanel from '@/components/dashboard/FloatingPanel';
@@ -13,7 +20,7 @@ import MissionLog from '@/components/dashboard/MissionLog';
 import { useMapData } from '@/hooks/useMapData';
 import { serverUrl } from '@/lib/config';
 import type { ControlCommand, Telemetry } from '@/types/drone';
-import SlamViewer from '@/components/dashboard/SlamViewer';
+import Link from 'next/link';
 
 const PointCloudViewer = dynamic(
 	() => import('@/components/PointCloudViewer'),
@@ -148,9 +155,8 @@ export default function Page() {
 			style={{ background: '#000' }}
 		>
 			{/* ── Top Center Navigation Button ───────────────────────────────── */}
-			<div className="absolute top-4 left-1/2 -translate-x-1/2 z-50">
+			<div className="absolute top-4 left-1/2 z-50 flex -translate-x-1/2 items-center">
 				<button
-					onClick={() => window.location.href = '/dashboard/stats'}
 					className="flex items-center gap-2 rounded-full px-6 py-2 text-xs font-bold tracking-widest uppercase transition-all hover:scale-105 active:scale-95"
 					style={{
 						background: 'rgba(0, 0, 0, 0.6)',
@@ -160,8 +166,25 @@ export default function Page() {
 						boxShadow: '0 4px 20px rgba(0, 255, 136, 0.15)'
 					}}
 				>
-					<Target className="h-4 w-4" />
-					View Mission Stats
+					<Link href="/dashboard/stats" className="flex items-center gap-2">
+						<Target className="h-4 w-4" />
+						View Mission Stats
+					</Link>
+				</button>
+				<button
+					className="flex items-center gap-2 rounded-full px-6 py-2 text-xs font-bold tracking-widest uppercase transition-all hover:scale-105 active:scale-95"
+					style={{
+						background: 'rgba(0, 0, 0, 0.6)',
+						border: '1px solid rgba(0, 255, 136, 0.4)',
+						color: '#00ff88',
+						backdropFilter: 'blur(8px)',
+						boxShadow: '0 4px 20px rgba(0, 255, 136, 0.15)'
+					}}
+				>
+					<Link href="/demo" className="flex items-center gap-2">
+						<Play className="h-4 w-4" />
+						Real Footage Demo
+					</Link>
 				</button>
 			</div>
 
